@@ -284,13 +284,17 @@ class OrdersNotifier extends StateNotifier<List<OrderModel>> {
   }
 
   static OrderModel _fromMap(Map<String, dynamic> m) {
-    final items = ((m['items'] as List?) ?? []).cast<Map<String, dynamic>>().map((i) => OrderItemModel(
-      productId: i['product_id'].toString(),
-      name: i['name'] as String? ?? 'Product',
-      imageUrl: i['image_url'] as String? ?? '',
-      quantity: i['quantity'] as int,
-      unitPrice: (i['unit_price'] as num).round(),
-    )).toList();
+        final rawItems = (m['items'] as List?) ?? const [];
+    final items = rawItems.whereType<Map>().map((raw) {
+      final i = Map<String, dynamic>.from(raw);
+      return OrderItemModel(
+        productId: (i['product_id'] ?? '').toString(),
+        name: (i['name'] as String?) ?? 'Product',
+        imageUrl: (i['image_url'] as String?) ?? '',
+        quantity: (i['quantity'] as num?)?.toInt() ?? 1,
+        unitPrice: (i['unit_price'] as num?)?.round() ?? 0,
+      );
+    }).toList();
     return OrderModel(
       id: m['id'].toString(),
       userId: m['user_id'].toString(),
@@ -314,13 +318,17 @@ class OrdersNotifier extends StateNotifier<List<OrderModel>> {
           .eq('user_id', user.id)
           .order('created_at', ascending: false);
       final list = (data as List).cast<Map<String, dynamic>>().map((m) {
-        final items = ((m['order_items'] as List?) ?? []).cast<Map<String, dynamic>>().map((i) => OrderItemModel(
-          productId: i['product_id']?.toString() ?? '',
-          name: (i['name'] as String?) ?? 'Product',
-          imageUrl: (i['image_url'] as String?) ?? '',
-          quantity: (i['quantity'] as num).toInt(),
-          unitPrice: (i['unit_price'] as num).round(),
-        )).toList();
+            final rawItems = (m['order_items'] as List?) ?? const [];
+    final items = rawItems.whereType<Map>().map((raw) {
+      final i = Map<String, dynamic>.from(raw);
+      return OrderItemModel(
+        productId: (i['product_id'] ?? '').toString(),
+        name: (i['name'] as String?) ?? 'Product',
+        imageUrl: (i['image_url'] as String?) ?? '',
+        quantity: (i['quantity'] as num?)?.toInt() ?? 1,
+        unitPrice: (i['unit_price'] as num?)?.round() ?? 0,
+      );
+    }).toList();
         return OrderModel(
           id: m['id'].toString(),
           userId: m['user_id'].toString(),
@@ -399,6 +407,11 @@ class OrdersNotifier extends StateNotifier<List<OrderModel>> {
 }
 
 final ordersProvider = StateNotifierProvider<OrdersNotifier, List<OrderModel>>((ref) => OrdersNotifier(ref));
+
+
+
+
+
 
 
 
