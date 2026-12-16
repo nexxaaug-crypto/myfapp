@@ -17,6 +17,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Make Gradle wrapper executable
+        run: chmod +x android/gradlew
       - name: Create .env
         run: |
           printf 'SUPABASE_URL=%s\n' "${{ secrets.SUPABASEURL }}" > .env
