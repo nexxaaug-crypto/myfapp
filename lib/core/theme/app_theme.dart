@@ -82,7 +82,7 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: Colors.white,
-        indicatorColor: AppColors.orange.withValues(alpha: 0.15),
+        indicatorColor: AppColors.orange.withOpacity( 0.15),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
@@ -110,3 +110,4 @@ class AppTheme {
     );
   }
 }
+

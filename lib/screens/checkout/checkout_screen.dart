@@ -60,7 +60,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             children: [
               Container(
                 width: 72, height: 72,
-                decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.1), shape: BoxShape.circle),
+                decoration: BoxDecoration(color: AppColors.success.withOpacity( 0.1), shape: BoxShape.circle),
                 child: const Icon(Icons.check_circle_rounded, color: AppColors.success, size: 44),
               ),
               const SizedBox(height: 16),
@@ -179,3 +179,4 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     );
   }
 }
+

@@ -33,7 +33,7 @@ class FavoritesScreen extends ConsumerWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.favorite_border_rounded, size: 84, color: AppColors.muted.withValues(alpha: 0.45)),
+                          Icon(Icons.favorite_border_rounded, size: 84, color: AppColors.muted.withOpacity( 0.45)),
                           const SizedBox(height: 18),
                           const Text('No favorites yet', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.navy)),
                           const SizedBox(height: 8),
@@ -56,3 +56,4 @@ class FavoritesScreen extends ConsumerWidget {
     );
   }
 }
+

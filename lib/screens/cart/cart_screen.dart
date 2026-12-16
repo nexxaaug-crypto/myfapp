@@ -156,7 +156,7 @@ class _EmptyCart extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.shopping_bag_outlined, size: 84, color: AppColors.muted.withValues(alpha: 0.45)),
+            Icon(Icons.shopping_bag_outlined, size: 84, color: AppColors.muted.withOpacity( 0.45)),
             const SizedBox(height: 18),
             const Text('Your cart is empty', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.navy)),
             const SizedBox(height: 8),
@@ -167,3 +167,4 @@ class _EmptyCart extends StatelessWidget {
     );
   }
 }
+

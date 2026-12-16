@@ -377,7 +377,7 @@ class OrdersNotifier extends StateNotifier<List<OrderModel>> {
       final orderId = inserted['id'].toString();
       final rows = items.map((e) => {
         'order_id': orderId,
-        'product_id': e.product.id,
+        'product_id': null,
         'quantity': e.quantity,
         'unit_price': e.product.price,
       }).toList();
@@ -399,4 +399,6 @@ class OrdersNotifier extends StateNotifier<List<OrderModel>> {
 }
 
 final ordersProvider = StateNotifierProvider<OrdersNotifier, List<OrderModel>>((ref) => OrdersNotifier(ref));
+
+
 

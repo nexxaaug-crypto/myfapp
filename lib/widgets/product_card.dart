@@ -52,7 +52,7 @@ class ProductCard extends ConsumerWidget {
                       child: Container(
                         width: 34,
                         height: 34,
-                        decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 8)]),
+                        decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Colors.black.withOpacity( 0.08), blurRadius: 8)]),
                         child: Icon(isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded, size: 18, color: isFav ? Colors.redAccent : AppColors.muted),
                       ),
                     ),
@@ -62,7 +62,7 @@ class ProductCard extends ConsumerWidget {
                     left: 8,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(color: AppColors.navy.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(color: AppColors.navy.withOpacity( 0.8), borderRadius: BorderRadius.circular(8)),
                       child: Text(product.category, style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w600)),
                     ),
                   ),
@@ -105,3 +105,4 @@ class ProductCard extends ConsumerWidget {
     );
   }
 }
+

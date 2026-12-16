@@ -32,6 +32,8 @@ create table if not exists public.order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders(id) on delete cascade,
   product_id uuid references public.products(id),
+  name text,
+  image_url text,
   quantity int not null check (quantity > 0),
   unit_price numeric(12,2) not null
 );
@@ -106,3 +108,4 @@ insert into public.products (name, description, price, image_url, category) valu
 ('Essence Perfume','A refined fragrance with warm, lasting notes.',60000,'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600','Beauty'),
 ('Sport Trainers','Comfortable trainers built for daily movement.',48000,'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600','Fashion'),
 ('Amber Desk Lamp','Warm ambient desk lamp for a cozy workspace.',35000,'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600','Home & Living');
+

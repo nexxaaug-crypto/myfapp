@@ -93,7 +93,7 @@ class _EmptyCategory extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.inventory_2_outlined, size: 72, color: AppColors.muted.withValues(alpha: 0.5)),
+          Icon(Icons.inventory_2_outlined, size: 72, color: AppColors.muted.withOpacity( 0.5)),
           const SizedBox(height: 16),
           const Text('No products here', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.navy)),
           const SizedBox(height: 6),
@@ -103,3 +103,4 @@ class _EmptyCategory extends StatelessWidget {
     );
   }
 }
+

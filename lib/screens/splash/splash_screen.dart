@@ -52,7 +52,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     color: AppColors.orange,
                     borderRadius: BorderRadius.circular(32),
                     boxShadow: [
-                      BoxShadow(color: AppColors.orange.withValues(alpha: 0.4), blurRadius: 30, offset: const Offset(0, 12)),
+                      BoxShadow(color: AppColors.orange.withOpacity( 0.4), blurRadius: 30, offset: const Offset(0, 12)),
                     ],
                   ),
                   child: const Center(
@@ -62,12 +62,12 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 const SizedBox(height: 28),
                 const Text('MyShop', style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, letterSpacing: 1.2)),
                 const SizedBox(height: 10),
-                Text('Shop smart. Live better.', style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 15, letterSpacing: 0.3)),
+                Text('Shop smart. Live better.', style: TextStyle(color: Colors.white.withOpacity( 0.75), fontSize: 15, letterSpacing: 0.3)),
                 const SizedBox(height: 48),
                 SizedBox(
                   width: 28,
                   height: 28,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, valueColor: AlwaysStoppedAnimation<Color>(Colors.white.withValues(alpha: 0.8))),
+                  child: CircularProgressIndicator(strokeWidth: 2.5, valueColor: AlwaysStoppedAnimation<Color>(Colors.white.withOpacity( 0.8))),
                 ),
               ],
             ),
@@ -77,3 +77,4 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     );
   }
 }
+

@@ -22,7 +22,7 @@ class OrdersScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.lock_outline_rounded, size: 72, color: AppColors.muted.withValues(alpha: 0.5)),
+                    Icon(Icons.lock_outline_rounded, size: 72, color: AppColors.muted.withOpacity( 0.5)),
                     const SizedBox(height: 16),
                     const Text('Sign in to view orders', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.navy)),
                     const SizedBox(height: 8),
@@ -40,7 +40,7 @@ class OrdersScreen extends ConsumerWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.receipt_long_outlined, size: 72, color: AppColors.muted.withValues(alpha: 0.5)),
+                        Icon(Icons.receipt_long_outlined, size: 72, color: AppColors.muted.withOpacity( 0.5)),
                         const SizedBox(height: 16),
                         const Text('No orders yet', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.navy)),
                         const SizedBox(height: 8),
@@ -122,3 +122,4 @@ class _StatusChip extends StatelessWidget {
     );
   }
 }
+

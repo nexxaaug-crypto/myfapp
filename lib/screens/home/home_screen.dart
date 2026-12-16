@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_constants.dart';
-import '../../core/constants/formatters.dart';
 import '../../providers/app_providers.dart';
 import '../../widgets/product_card.dart';
 import '../../widgets/section_header.dart';
@@ -222,7 +221,7 @@ class _PromoBanner extends StatelessWidget {
               child: CachedNetworkImage(
                 imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600',
                 width: 170, fit: BoxFit.cover,
-                color: Colors.black.withValues(alpha: 0.15), colorBlendMode: BlendMode.darken,
+                color: Colors.black.withOpacity( 0.15), colorBlendMode: BlendMode.darken,
                 errorWidget: (_, __, ___) => const SizedBox.shrink(),
               ),
             ),
@@ -230,7 +229,7 @@ class _PromoBanner extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
-              gradient: LinearGradient(colors: [AppColors.navy.withValues(alpha: 0.95), AppColors.navy.withValues(alpha: 0.2)], begin: Alignment.centerLeft, end: Alignment.centerRight),
+              gradient: LinearGradient(colors: [AppColors.navy.withOpacity( 0.95), AppColors.navy.withOpacity( 0.2)], begin: Alignment.centerLeft, end: Alignment.centerRight),
             ),
           ),
           Padding(
@@ -271,7 +270,7 @@ class _EmptySearch extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.search_off_rounded, size: 72, color: AppColors.muted.withValues(alpha: 0.5)),
+            Icon(Icons.search_off_rounded, size: 72, color: AppColors.muted.withOpacity( 0.5)),
             const SizedBox(height: 16),
             const Text('No products found', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.navy)),
             const SizedBox(height: 8),
@@ -282,3 +281,5 @@ class _EmptySearch extends StatelessWidget {
     );
   }
 }
+
+
