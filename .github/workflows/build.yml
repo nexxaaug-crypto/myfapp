@@ -20,8 +20,8 @@ jobs:
       - name: Create .env
         run: |
           cat > .env << 'EOF'
-          SUPABASE_URL=${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_URL=${{ secrets.SUPABASEURL }}
+          SUPABASE_ANON_KEY=${{ secrets.SUPABASEANONKEY }}
           EOF
       - name: Install dependencies
         run: flutter pub get
@@ -47,8 +47,8 @@ jobs:
       - name: Create .env
         run: |
           cat > .env << 'EOF'
-          SUPABASE_URL=${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_URL=${{ secrets.SUPABASEURL }}
+          SUPABASE_ANON_KEY=${{ secrets.SUPABASEANONKEY }}
           EOF
       - name: Enable web and scaffold
         run: |
@@ -63,3 +63,4 @@ jobs:
         with:
           name: myshop-web
           path: build/web
+
