@@ -19,10 +19,8 @@ jobs:
           channel: stable
       - name: Create .env
         run: |
-          cat > .env << 'EOF'
-          SUPABASE_URL=${{ secrets.SUPABASEURL }}
-          SUPABASE_ANON_KEY=${{ secrets.SUPABASEANONKEY }}
-          EOF
+          printf 'SUPABASE_URL=%s\n' "${{ secrets.SUPABASEURL }}" > .env
+          printf 'SUPABASE_ANON_KEY=%s\n' "${{ secrets.SUPABASEANONKEY }}" >> .env
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
@@ -37,33 +35,3 @@ jobs:
         with:
           name: myshop-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
-
-  build-web:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-      - name: Create .env
-        run: |
-          cat > .env << 'EOF'
-          SUPABASE_URL=${{ secrets.SUPABASEURL }}
-          SUPABASE_ANON_KEY=${{ secrets.SUPABASEANONKEY }}
-          EOF
-      - name: Enable web and scaffold
-        run: |
-          flutter config --enable-web
-          flutter create . --platforms=web --project-name myshop
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Build web
-        run: flutter build web --release
-      - name: Upload web build
-        uses: actions/upload-artifact@v4
-        with:
-          name: myshop-web
-          path: build/web
-
-
-
