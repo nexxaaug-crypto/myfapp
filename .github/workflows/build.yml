@@ -23,6 +23,11 @@ jobs:
         run: |
           printf 'SUPABASE_URL=%s\n' "${{ secrets.SUPABASEURL }}" > .env
           printf 'SUPABASE_ANON_KEY=%s\n' "${{ secrets.SUPABASEANONKEY }}" >> .env
+      - name: Ensure Android platform files
+        run: flutter create . --platforms=android --project-name myshop --org com.myshop.app --overwrite
+      - name: Restore app config
+        run: |
+          git checkout -- android/app/build.gradle android/app/src/main/AndroidManifest.xml android/app/src/main/kotlin/com/myshop/app/MainActivity.kt android/app/src/main/res/values/colors.xml android/app/src/main/res/drawable/ic_launcher_foreground.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
@@ -39,7 +44,7 @@ jobs:
         shell: bash
         run: |
           echo "==== BUILD LOG TAIL ===="
-          tail -n 250 build-apk.log || true
+          tail -n 300 build-apk.log || true
       - name: Upload APK
         if: success()
         uses: actions/upload-artifact@v4
