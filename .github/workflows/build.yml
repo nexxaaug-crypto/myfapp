@@ -26,8 +26,12 @@ jobs:
       - name: Ensure Android platform files
         run: flutter create . --platforms=android --project-name myshop --org com.myshop.app --overwrite
       - name: Restore app config
+        shell: bash
         run: |
-          git checkout -- android/app/build.gradle android/app/src/main/AndroidManifest.xml android/app/src/main/kotlin/com/myshop/app/MainActivity.kt android/app/src/main/res/values/colors.xml android/app/src/main/res/drawable/ic_launcher_foreground.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          git checkout -- android/app/src/main/AndroidManifest.xml android/app/src/main/kotlin/com/myshop/app/MainActivity.kt android/app/src/main/res/values/colors.xml android/app/src/main/res/drawable/ic_launcher_foreground.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          # keep Flutter-generated Gradle config, but enforce our applicationId/namespace
+          sed -i 's/applicationId = ".*"/applicationId = "com.myshop.app"/' android/app/build.gradle || true
+          sed -i 's/namespace = ".*"/namespace = "com.myshop.app"/' android/app/build.gradle || true
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
